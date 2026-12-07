@@ -11,13 +11,15 @@ public class CommandFactory {
 
     public CommandFactory(GuildService service) {
         commands.put("1", new RegisterHeroCommand(service));
-        commands.put("2", new CreateQuestCommand(service));
-        commands.put("3", new AssignQuestCommand(service));
-        commands.put("4", new CompleteContractCommand(service));
-        commands.put("5", new RegisterTrophyCommand(service));
-        commands.put("6", new LearnSkillCommand(service));
-        commands.put("7", new BrowseGuildCommand(service));
-        commands.put("8", new PromoteHeroCommand(service));
+        commands.put("2", new LearnSkillCommand(service));
+        commands.put("3", new PromoteHeroCommand(service));
+
+        commands.put("4", new CreateQuestCommand(service));
+        commands.put("5", new AssignQuestCommand(service));
+        commands.put("6", new CompleteContractCommand(service));
+        commands.put("7", new RegisterTrophyCommand(service));
+
+        commands.put("8", new BrowseGuildCommand(service));
     }
 
     public Optional<Command> getCommand(String key) {
