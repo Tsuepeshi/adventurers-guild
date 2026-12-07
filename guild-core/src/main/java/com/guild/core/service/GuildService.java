@@ -87,10 +87,10 @@ public class GuildService {
         if (quest.getStatus() != QuestStatus.OPEN) {
             throw new IllegalStateException("Квест недоступен (текущий статус: " + quest.getStatus() + ").");
         }
-        if (hero.getLevel() < quest.getRank().getMinRequiredLevel()) {
+        if (!hero.getRank().canAccept(quest.getRank())) {
             throw new IllegalStateException(String.format(
-                    "Уровень героя (%d) слишком низок для ранга %s (требуется %d).",
-                    hero.getLevel(), quest.getRank(), quest.getRank().getMinRequiredLevel()
+                    "Ранг героя (%s) слишком низок для квеста ранга %s (требуется минимум %s).",
+                    hero.getRank(), quest.getRank(), quest.getRank().getMinRequiredRank()
             ));
         }
 

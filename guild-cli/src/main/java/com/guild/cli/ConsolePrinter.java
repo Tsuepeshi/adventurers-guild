@@ -136,16 +136,15 @@ public final class ConsolePrinter {
             System.out.println("  (пусто)");
             return;
         }
-        System.out.printf("  %-4s | %-4s | %-30s | %-7s | %-7s | %-6s | %-14s | %-11s%n",
-                "ID", "Ранг", "Название", "Мин.ур.", "Золото", "Опыт", "Филиал", "Статус");
-        System.out.println("  -----+------+--------------------------------+---------+---------+--------+----------------+------------");
+        System.out.printf("  %-4s | %-6s | %-30s | %-7s | %-6s | %-14s | %-11s%n",
+                "ID", "Ранг", "Название", "Золото", "Опыт", "Филиал", "Статус");
+        System.out.println("  --------------------------------------------------------------------------------------------");
         for (Quest q : quests) {
             String guild = guildNames.getOrDefault(q.getGuildId(), "#" + q.getGuildId());
-            System.out.printf("  %-4d | %-4s | %-30s | %-7d | %-7d | +%-5d | %-14s | %-11s%n",
+            System.out.printf("  %-4d | %-6s | %-30s | %-7d | %-6d | %-14s | %-11s%n",
                     q.getId(),
                     q.getRank(),
                     truncate(q.getTitle(), 30),
-                    q.getRank().getMinRequiredLevel(),
                     q.getRewardGold(),
                     q.getRank().getExperienceReward(),
                     truncate(guild, 14),

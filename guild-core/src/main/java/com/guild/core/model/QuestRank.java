@@ -1,22 +1,22 @@
 package com.guild.core.model;
 
 public enum QuestRank {
-    D(1, 50),
-    C(3, 120),
-    B(5, 250),
-    A(10, 500),
-    S(15, 1000);
+    D(HeroRank.D, 50),
+    C(HeroRank.D, 120),
+    B(HeroRank.C, 250),
+    A(HeroRank.B, 500),
+    S(HeroRank.A, 1000);
 
-    private final int minRequiredLevel;
+    private final HeroRank minRequiredRank;
     private final int experienceReward;
 
-    QuestRank(int minRequiredLevel, int experienceReward) {
-        this.minRequiredLevel = minRequiredLevel;
+    QuestRank(HeroRank minRequiredRank, int experienceReward) {
+        this.minRequiredRank = minRequiredRank;
         this.experienceReward = experienceReward;
     }
 
-    public int getMinRequiredLevel() {
-        return minRequiredLevel;
+    public HeroRank getMinRequiredRank() {
+        return minRequiredRank;
     }
 
     public int getExperienceReward() {
