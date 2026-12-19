@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ранг D">
-  <rect x="6" y="6" width="52" height="52" rx="10" fill="#0f1828" stroke="#9ca3af" stroke-width="4"/>
-  <rect x="12" y="12" width="40" height="40" rx="5" fill="none" stroke="#9ca3af" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4 4"/>
-  <rect x="4" y="4" width="6" height="6" fill="#9ca3af"/><rect x="54" y="4" width="6" height="6" fill="#9ca3af"/>
-  <rect x="4" y="54" width="6" height="6" fill="#9ca3af"/><rect x="54" y="54" width="6" height="6" fill="#9ca3af"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Courier New, Consolas, monospace" font-size="32" font-weight="700" fill="#9ca3af">D</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="Ранг D">
+  <defs>
+    <linearGradient id="g-d" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bfc3cb"/>
+      <stop offset="0.5" stop-color="#9ca3af"/>
+      <stop offset="1" stop-color="#565a60"/>
+    </linearGradient>
+  </defs>
+  <polygon points="18,54 10,63 26,60" fill="#565a60" stroke="#0b1220" stroke-width="2"/>
+  <polygon points="46,54 54,63 38,60" fill="#565a60" stroke="#0b1220" stroke-width="2"/>
+  <path d="M18 4 H46 V8 H54 V16 H60 V48 H54 V56 H46 V60 H18 V56 H10 V48 H4 V16 H10 V8 H18 Z" fill="#0b1220"/>
+  <path d="M20 8 H44 V12 H50 V19 H55 V45 H50 V52 H44 V56 H20 V52 H14 V45 H9 V19 H14 V12 H20 Z" fill="url(#g-d)" stroke="#bfc3cb" stroke-width="1.5"/>
+  <path d="M20 12 H44 V16 H48 V22 H51 V42 H48 V48 H44 V52 H20 V48 H16 V42 H13 V22 H16 V16 H20 Z" fill="#0f1828" stroke="#9ca3af" stroke-width="1.5"/>
+  <rect x="16" y="16" width="4" height="4" fill="#bfc3cb"/><rect x="44" y="16" width="4" height="4" fill="#bfc3cb"/>
+  <rect x="16" y="44" width="4" height="4" fill="#565a60"/><rect x="44" y="44" width="4" height="4" fill="#565a60"/>
+  <text x="33" y="43" text-anchor="middle" font-family="Courier New, Consolas, monospace" font-size="30" font-weight="700" fill="#0b1220">D</text>
+  <text x="32" y="42" text-anchor="middle" font-family="Courier New, Consolas, monospace" font-size="30" font-weight="700" fill="#bfc3cb">D</text>
 </svg>
