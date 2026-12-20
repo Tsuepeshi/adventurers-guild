@@ -33,7 +33,7 @@ class BrowseGuildCommandTest {
         Skill skill = service.createSkill("Мастерство меча", "COMBAT");
         service.learnSkill(hero.getId(), skill.getId());
 
-        service.createQuest("Открытый квест", QuestRank.D, 40, guild.getId());
+        service.createQuest("Открытый квест", QuestRank.C, 40, guild.getId());
         Quest inProgressQuest = service.createQuest("Квест в работе", QuestRank.C, 120, guild.getId());
         service.assignQuest(hero.getId(), inProgressQuest.getId());
     }

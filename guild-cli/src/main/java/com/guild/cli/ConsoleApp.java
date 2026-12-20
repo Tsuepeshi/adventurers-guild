@@ -49,15 +49,15 @@ public class ConsoleApp {
         ConsolePrinter.printHeader("ГЛАВНОЕ МЕНЮ ГИЛЬДИИ");
         System.out.println("  [Авантюристы и навыки]");
         printCommandLine("1");
-        printCommandLine("6");
-        printCommandLine("8");
-        System.out.println("  [Доска квестов и контракты]");
         printCommandLine("2");
         printCommandLine("3");
+        System.out.println("  [Доска квестов и контракты]");
         printCommandLine("4");
         printCommandLine("5");
-        System.out.println("  [Просмотр и отчёты]");
+        printCommandLine("6");
         printCommandLine("7");
+        System.out.println("  [Просмотр и отчёты]");
+        printCommandLine("8");
         System.out.println("  ----------------------------------------------------------------------------");
         System.out.println("  0. Выход");
     }

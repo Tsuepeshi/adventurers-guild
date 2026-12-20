@@ -41,30 +41,33 @@ class GuildServiceTest {
     }
 
     @Test
-    void assignQuestChecksLevelAndOpenStatus() {
-        Hero novice = service.registerHero("Новичок", HeroClass.ROGUE, 2, guild.getId());
-        Quest rankC = service.createQuest("Зачистка логова", QuestRank.C, 120, guild.getId());
+    void assignQuestChecksRankAndOpenStatus() {
+        Hero rankDHero = service.registerHero("Новичок", HeroClass.ROGUE, 5, guild.getId());
+        Quest rankB = service.createQuest("Охота на мантикору", QuestRank.B, 300, guild.getId());
 
+        // Герой ранга D может брать D и C, но не может взять квест ранга B (требуется минимум C)
         assertThrows(IllegalStateException.class,
-                () -> service.assignQuest(novice.getId(), rankC.getId()));
+                () -> service.assignQuest(rankDHero.getId(), rankB.getId()));
 
-        Hero veteran = service.registerHero("Ветеран", HeroClass.WARRIOR, 5, guild.getId());
-        Contract contract = service.assignQuest(veteran.getId(), rankC.getId());
+        Hero rankCHero = service.registerHero("Ветеран", HeroClass.WARRIOR, 5, guild.getId());
+        rankCHero.setRank(HeroRank.C);
+        Contract contract = service.assignQuest(rankCHero.getId(), rankB.getId());
 
         assertFalse(contract.isCompleted());
         assertEquals(QuestStatus.IN_PROGRESS, service.getAllQuests().get(0).getStatus());
 
+        // Повторная выдача уже взятого квеста запрещена
         assertThrows(IllegalStateException.class,
-                () -> service.assignQuest(veteran.getId(), rankC.getId()));
+                () -> service.assignQuest(rankCHero.getId(), rankB.getId()));
     }
 
     @Test
     void completeContractAccumulatesExperienceWithoutAutoPromotion() {
         Hero hero = service.registerHero("Артур", HeroClass.WARRIOR, 5, guild.getId());
-        Quest questD = service.createQuest("Охрана обоза", QuestRank.D, 40, guild.getId());
-        Quest questC = service.createQuest("Охота на виверну", QuestRank.C, 150, guild.getId());
+        Quest questD1 = service.createQuest("Охрана обоза", QuestRank.D, 40, guild.getId());
+        Quest questD2 = service.createQuest("Зачистка руин", QuestRank.D, 60, guild.getId());
 
-        Contract first = service.assignQuest(hero.getId(), questD.getId());
+        Contract first = service.assignQuest(hero.getId(), questD1.getId());
         service.completeContract(first.getId());
 
         assertEquals(90, hero.getGold());
@@ -73,12 +76,12 @@ class GuildServiceTest {
         assertEquals(HeroRank.D, hero.getRank());
         assertFalse(service.canPromoteHero(hero.getId()));
 
-        Contract second = service.assignQuest(hero.getId(), questC.getId());
+        Contract second = service.assignQuest(hero.getId(), questD2.getId());
         service.completeContract(second.getId());
 
-        assertEquals(240, hero.getGold());
+        assertEquals(150, hero.getGold());
         assertEquals(7, hero.getLevel());
-        assertEquals(50 + 120, hero.getExperience());
+        assertEquals(100, hero.getExperience());
         assertEquals(HeroRank.D, hero.getRank());
         assertTrue(service.canPromoteHero(hero.getId()));
     }
@@ -86,9 +89,12 @@ class GuildServiceTest {
     @Test
     void guildWorkerPromotesEligibleHeroAndCarriesOverExcessExperience() {
         Hero hero = service.registerHero("Мерлин", HeroClass.MAGE, 5, guild.getId());
-        Quest questC = service.createQuest("Снятие проклятия", QuestRank.C, 200, guild.getId());
-        Contract contract = service.assignQuest(hero.getId(), questC.getId());
-        service.completeContract(contract.getId()); // +120 XP (requires 100 for D -> C)
+        // Выполняем 3 квеста ранга D (3 * 50 = 150 XP; для повышения D -> C нужно 100 XP, остаток 50 XP)
+        for (int i = 1; i <= 3; i++) {
+            Quest q = service.createQuest("Поручение #" + i, QuestRank.D, 50, guild.getId());
+            Contract c = service.assignQuest(hero.getId(), q.getId());
+            service.completeContract(c.getId());
+        }
 
         List<Hero> eligible = service.getHeroesEligibleForPromotion();
         assertEquals(1, eligible.size());
@@ -96,7 +102,7 @@ class GuildServiceTest {
 
         Hero promoted = service.promoteHero(hero.getId());
         assertEquals(HeroRank.C, promoted.getRank());
-        assertEquals(20, promoted.getExperience());
+        assertEquals(50, promoted.getExperience());
         assertTrue(service.getHeroesEligibleForPromotion().isEmpty());
     }
 

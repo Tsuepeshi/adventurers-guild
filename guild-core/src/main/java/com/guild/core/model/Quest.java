@@ -34,7 +34,7 @@ public class Quest {
 
     @Override
     public String toString() {
-        return String.format("Quest{id=%d, title='%s', rank=%s (min lvl %d, +%d exp), reward=%d, status=%s, guildId=%d}",
-                id, title, rank, rank.getMinRequiredLevel(), rank.getExperienceReward(), rewardGold, status, guildId);
+        return String.format("Quest{id=%d, title='%s', rank=%s (+%d exp), reward=%d, status=%s, guildId=%d}",
+                id, title, rank, rank.getExperienceReward(), rewardGold, status, guildId);
     }
 }

@@ -34,7 +34,7 @@ public class CreateQuestCommand implements Command {
                 scanner,
                 "Ранг сложности",
                 QuestRank.class,
-                r -> String.format("%s (мин. уровень %d, +%d опыта)", r.name(), r.getMinRequiredLevel(), r.getExperienceReward())
+                r -> String.format("%s (мин. ранг героя: %s, +%d опыта)", r.name(), r.name(), r.getExperienceReward())
         );
         int reward = InputHelper.readInt(scanner, "Награда золотом (>= 1)", 1);
 

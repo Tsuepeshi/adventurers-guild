@@ -32,4 +32,7 @@ public enum HeroRank {
             case S -> Optional.empty();
         };
     }
+    public boolean canAccept(QuestRank questRank) {
+        return this.ordinal() >= questRank.getMinRequiredRank().ordinal();
+    }
 }
