@@ -1,0 +1,155 @@
+:root {
+    --bg: #0b1220;
+    --panel: #122033;
+    --panel-2: #182b45;
+    --border: #314563;
+    --gold: #e8b84b;
+    --gold-light: #fde68a;
+    --text: #e8edf5;
+    --muted: #9fb0c8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 32px 24px;
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        linear-gradient(rgba(11, 18, 32, 0.94), rgba(11, 18, 32, 0.97)),
+        url("../img/bg-night-guild.png");
+    background-size: auto, 900px auto;
+}
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.logo {
+    width: 56px;
+    height: 56px;
+    flex: none;
+}
+
+.topbar h1 {
+    margin: 0 0 4px;
+    color: var(--gold-light);
+    font-size: 24px;
+    letter-spacing: 0.3px;
+}
+
+.subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-card strong {
+    color: var(--gold-light);
+    font-size: 28px;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.panel {
+    padding: 18px 20px;
+    background: linear-gradient(180deg, rgba(24, 43, 69, 0.96), rgba(18, 32, 51, 0.96));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    color: var(--gold);
+    font-size: 18px;
+}
+
+.panel h2 img {
+    width: 24px;
+    height: 24px;
+    image-rendering: pixelated;
+}
+
+.item-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.item-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.item-list li:last-child {
+    border-bottom: 0;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    background: #1e3a5f;
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hint {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
+}
