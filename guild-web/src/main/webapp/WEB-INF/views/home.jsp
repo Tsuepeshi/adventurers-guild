@@ -11,34 +11,14 @@
 </head>
 <body>
 <div class="page">
-    <header class="topbar">
-        <img class="logo" src="${pageContext.request.contextPath}/static/img/logo-crest.svg" alt="">
-        <div class="brand">
-            <h1>Гильдия искателей приключений</h1>
-            <p class="subtitle">Веб-модуль этапа 3 запущен · данные из PostgreSQL</p>
+    <%@ include file="/WEB-INF/views/fragments/header.jsp" %>
+
+    <div class="page-head">
+        <div>
+            <h2 class="page-title">Обзор гильдии</h2>
+            <p class="subtitle">Сводка по филиалам, героям и квестам</p>
         </div>
-        <div class="top-actions">
-            <c:choose>
-                <c:when test="${not empty sessionScope.currentUser}">
-                    <span class="muted">Вы вошли как <strong><c:out value="${sessionScope.currentUser.login}"/></strong></span>
-                    <c:choose>
-                        <c:when test="${sessionScope.currentUser.role == 'WORKER'}">
-                            <a class="btn btn-secondary" href="${pageContext.request.contextPath}/admin">Админка</a>
-                        </c:when>
-                        <c:otherwise>
-                            <a class="btn btn-secondary" href="${pageContext.request.contextPath}/cabinet">Кабинет</a>
-                        </c:otherwise>
-                    </c:choose>
-                    <form method="post" action="${pageContext.request.contextPath}/logout" class="inline-form">
-                        <button type="submit" class="btn btn-ghost">Выйти</button>
-                    </form>
-                </c:when>
-                <c:otherwise>
-                    <a class="btn btn-primary" href="${pageContext.request.contextPath}/login">Войти</a>
-                </c:otherwise>
-            </c:choose>
-        </div>
-    </header>
+    </div>
 
     <section class="stats">
         <div class="stat-card">
