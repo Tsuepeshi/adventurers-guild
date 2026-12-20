@@ -257,7 +257,8 @@ body {
     font-size: 13px;
 }
 
-.form-field input {
+.form-field input,
+.form-field select {
     width: 100%;
     padding: 10px 12px;
     border-radius: 9px;
@@ -268,7 +269,8 @@ body {
     font-size: 15px;
 }
 
-.form-field input:focus {
+.form-field input:focus,
+.form-field select:focus {
     outline: 2px solid rgba(232, 184, 75, 0.55);
     outline-offset: 1px;
     border-color: var(--gold);
@@ -613,6 +615,80 @@ body {
     margin: 4px 0;
 }
 
+.alert-success {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(74, 222, 128, 0.5);
+    background: rgba(22, 101, 52, 0.35);
+    color: #86efac;
+    font-size: 14px;
+}
+
+.alert-error {
+    margin-bottom: 16px;
+}
+
+.quest-board--single {
+    grid-template-columns: 1fr;
+}
+
+.quest-take-form {
+    margin: 10px 0 0;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+    align-items: start;
+    margin-top: 16px;
+}
+
+.admin-grid .panel {
+    min-width: 0;
+}
+
+.admin-subtitle {
+    margin: 18px 0 0;
+    color: var(--gold-light);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.admin-form .btn {
+    align-self: flex-start;
+}
+
+.admin-list li {
+    align-items: flex-start;
+}
+
+.admin-list li > span:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.contract-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.btn-small {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
 .empty-state {
     padding: 28px 22px;
     border: 1px dashed var(--border);
@@ -643,6 +719,10 @@ body {
     }
 
     .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-grid {
         grid-template-columns: 1fr;
     }
 }
