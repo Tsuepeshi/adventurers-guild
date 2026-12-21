@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
-@WebFilter(urlPatterns = {"/admin", "/admin/*", "/cabinet", "/cabinet/*"})
+@WebFilter(urlPatterns = {"/admin", "/admin/*", "/cabinet", "/cabinet/*", "/quests/take-quest"})
 public class AuthFilter implements Filter {
 
     @Override
@@ -40,7 +40,8 @@ public class AuthFilter implements Filter {
             }
         }
 
-        if (path.equals("/cabinet") || path.startsWith("/cabinet/")) {
+        if (path.equals("/cabinet") || path.startsWith("/cabinet/")
+                || path.equals("/quests/take-quest")) {
             if (user.getRole() != UserRole.ADVENTURER) {
                 resp.sendError(HttpServletResponse.SC_FORBIDDEN,
                         "Доступ только для искателя приключений");

@@ -78,6 +78,11 @@ public class AdminActionServlet extends HttpServlet {
                     Quest quest = service.createQuest(title, rank, rewardGold, guildId);
                     flashSuccess = "Квест «" + quest.getTitle() + "» создан.";
                 }
+                case "deleteQuest" -> {
+                    long questId = parseLongField(req.getParameter("questId"), "Квест");
+                    service.deleteQuest(questId);
+                    flashSuccess = "Квест удалён.";
+                }
                 case "assignQuest" -> {
                     long heroId = parseLongField(req.getParameter("heroId"), "Герой");
                     long questId = parseLongField(req.getParameter("questId"), "Квест");
@@ -101,7 +106,7 @@ public class AdminActionServlet extends HttpServlet {
                         throw new IllegalArgumentException("Категория навыка не может быть пустой.");
                     }
                     Skill skill = service.createSkill(name, category);
-                    flashSuccess = "Навык «" + skill.getName() + "» создан.";
+                    flashSuccess = "Навык «" + skill.getName() + "» зарегистрирован.";
                 }
                 case "learnSkill" -> {
                     long heroId = parseLongField(req.getParameter("heroId"), "Герой");

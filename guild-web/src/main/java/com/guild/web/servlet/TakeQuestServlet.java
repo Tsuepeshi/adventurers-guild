@@ -13,7 +13,7 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
-@WebServlet("/cabinet/take-quest")
+@WebServlet({"/quests/take-quest", "/cabinet/take-quest"})
 public class TakeQuestServlet extends HttpServlet {
 
     @Override
@@ -39,13 +39,13 @@ public class TakeQuestServlet extends HttpServlet {
         try {
             long questId = Long.parseLong(questIdParam);
             service.assignQuest(user.getHeroId(), questId);
-            session.setAttribute("cabinetFlashSuccess", "Квест взят: контракт заключён.");
+            session.setAttribute("questFlashSuccess", "Квест взят: контракт заключён.");
         } catch (NumberFormatException e) {
-            session.setAttribute("cabinetFlashError", "Некорректный идентификатор квеста.");
+            session.setAttribute("questFlashError", "Некорректный идентификатор квеста.");
         } catch (IllegalArgumentException | IllegalStateException e) {
-            session.setAttribute("cabinetFlashError", e.getMessage());
+            session.setAttribute("questFlashError", e.getMessage());
         }
 
-        resp.sendRedirect(req.getContextPath() + "/cabinet");
+        resp.sendRedirect(req.getContextPath() + "/quests");
     }
 }

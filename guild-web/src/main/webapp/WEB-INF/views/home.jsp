@@ -9,71 +9,19 @@
     <link rel="icon" type="image/svg+xml" href="${pageContext.request.contextPath}/static/img/favicon.svg">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/app.css">
 </head>
-<body>
+<body class="home-screen">
 <div class="page">
     <%@ include file="/WEB-INF/views/fragments/header.jsp" %>
 
-    <div class="page-head">
-        <div>
-            <h2 class="page-title">Обзор гильдии</h2>
-            <p class="subtitle">Сводка по филиалам, героям и квестам</p>
-        </div>
-    </div>
+    <main class="home-menu">
+        <h2 class="home-menu__title">Главное меню</h2>
 
-    <section class="stats">
-        <div class="stat-card">
-            <span class="stat-label">Филиалы</span>
-            <strong>${guilds.size()}</strong>
-        </div>
-        <div class="stat-card">
-            <span class="stat-label">Герои</span>
-            <strong>${heroes.size()}</strong>
-        </div>
-        <div class="stat-card">
-            <span class="stat-label">Квесты</span>
-            <strong>${quests.size()}</strong>
-        </div>
-    </section>
-
-    <section class="columns">
-        <div class="panel">
-            <h2><img src="${pageContext.request.contextPath}/static/img/icon-guild.svg" alt="">Филиалы</h2>
-            <ul class="item-list">
-                <c:forEach var="guild" items="${guilds}">
-                    <li>
-                        <span><c:out value="${guild.city}"/></span>
-                        <span class="muted">репутация ${guild.reputation}</span>
-                    </li>
-                </c:forEach>
-            </ul>
-        </div>
-
-        <div class="panel">
-            <h2><img src="${pageContext.request.contextPath}/static/img/icon-user.svg" alt="">Герои</h2>
-            <ul class="item-list">
-                <c:forEach var="hero" items="${heroes}">
-                    <li>
-                        <span><c:out value="${hero.name}"/></span>
-                        <span class="muted">${hero.heroClass} · ранг ${hero.rank}</span>
-                    </li>
-                </c:forEach>
-            </ul>
-        </div>
-
-        <div class="panel">
-            <h2><img src="${pageContext.request.contextPath}/static/img/icon-quest.svg" alt="">Квесты</h2>
-            <ul class="item-list">
-                <c:forEach var="quest" items="${quests}">
-                    <li>
-                        <span><c:out value="${quest.title}"/></span>
-                        <span class="badge">${quest.rank}</span>
-                    </li>
-                </c:forEach>
-            </ul>
-        </div>
-    </section>
-
-    <p class="hint">Страница отрисована JSP, данные получены сервлетом из GuildService.</p>
+        <nav class="home-menu__list" aria-label="Главное меню">
+            <a class="home-menu__item" href="${pageContext.request.contextPath}/quests">Доска квестов</a>
+            <a class="home-menu__item" href="${pageContext.request.contextPath}/heroes">Реестр героев</a>
+            <a class="home-menu__item" href="${pageContext.request.contextPath}/guilds">Филиалы гильдии</a>
+        </nav>
+    </main>
 </div>
 </body>
 </html>

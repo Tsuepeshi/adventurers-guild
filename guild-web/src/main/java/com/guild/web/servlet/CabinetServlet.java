@@ -4,7 +4,6 @@ import com.guild.core.model.Contract;
 import com.guild.core.model.Guild;
 import com.guild.core.model.Hero;
 import com.guild.core.model.Quest;
-import com.guild.core.model.QuestStatus;
 import com.guild.core.model.Skill;
 import com.guild.core.model.Trophy;
 import com.guild.core.model.User;
@@ -49,7 +48,6 @@ public class CabinetServlet extends HttpServlet {
         List<Skill> heroSkills = new ArrayList<>();
         List<Contract> contracts = new ArrayList<>();
         List<Trophy> trophies = new ArrayList<>();
-        List<Quest> availableQuests = new ArrayList<>();
 
         if (user != null && user.getHeroId() != null) {
             hero = service.getAllHeroes().stream()
@@ -61,7 +59,6 @@ public class CabinetServlet extends HttpServlet {
         if (hero != null) {
             final Long heroId = hero.getId();
             final Long heroGuildId = hero.getGuildId();
-            final var heroRank = hero.getRank();
             guild = guilds.stream()
                     .filter(g -> g.getId().equals(heroGuildId))
                     .findFirst()
@@ -76,10 +73,6 @@ public class CabinetServlet extends HttpServlet {
                     .toList();
             trophies = service.getAllTrophies().stream()
                     .filter(t -> heroId.equals(t.getOwnerHeroId()))
-                    .toList();
-            availableQuests = allQuests.stream()
-                    .filter(q -> q.getStatus() == QuestStatus.OPEN
-                            && heroRank.canAccept(q.getRank()))
                     .toList();
         }
 
@@ -101,7 +94,6 @@ public class CabinetServlet extends HttpServlet {
         req.setAttribute("heroSkills", heroSkills);
         req.setAttribute("contracts", contracts);
         req.setAttribute("trophies", trophies);
-        req.setAttribute("availableQuests", availableQuests);
         req.setAttribute("guildCities", guildCities);
         req.setAttribute("questTitles", questTitles);
         req.getRequestDispatcher("/WEB-INF/views/cabinet/home.jsp").forward(req, resp);

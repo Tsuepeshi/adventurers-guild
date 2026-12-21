@@ -51,6 +51,9 @@ public class AdminServlet extends HttpServlet {
                 .collect(Collectors.toMap(Quest::getId, Quest::getTitle));
         Map<Long, String> heroNames = heroes.stream()
                 .collect(Collectors.toMap(Hero::getId, Hero::getName));
+        Map<Long, Long> questContractCounts = contracts.stream()
+                .filter(c -> c.getQuestId() != null)
+                .collect(Collectors.groupingBy(Contract::getQuestId, Collectors.counting()));
 
         HttpSession session = req.getSession(false);
         if (session != null) {
@@ -77,6 +80,7 @@ public class AdminServlet extends HttpServlet {
         req.setAttribute("guildCities", guildCities);
         req.setAttribute("questTitles", questTitles);
         req.setAttribute("heroNames", heroNames);
+        req.setAttribute("questContractCounts", questContractCounts);
 
         req.setAttribute("guildCount", guilds.size());
         req.setAttribute("heroCount", heroes.size());

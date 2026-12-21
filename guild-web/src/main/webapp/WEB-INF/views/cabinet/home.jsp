@@ -57,39 +57,9 @@
                     </section>
 
                     <section class="panel detail-section">
-                        <h2><img src="${pageContext.request.contextPath}/static/img/icon-quest.svg" alt="">Доступные квесты</h2>
-                        <c:choose>
-                            <c:when test="${empty availableQuests}">
-                                <p class="muted">Сейчас нет открытых квестов подходящего ранга.</p>
-                            </c:when>
-                            <c:otherwise>
-                                <div class="quest-board quest-board--single">
-                                    <c:forEach var="quest" items="${availableQuests}">
-                                        <article class="quest-card">
-                                            <div class="quest-card__head">
-                                                <img class="rank-img"
-                                                     src="${pageContext.request.contextPath}/static/img/rank-${fn:toLowerCase(quest.rank)}.svg"
-                                                     alt="Ранг ${quest.rank}">
-                                                <h3><c:out value="${quest.title}"/></h3>
-                                            </div>
-                                            <p class="quest-card__meta">
-                                                Филиал: <c:out value="${guildCities[quest.guildId]}"/>
-                                            </p>
-                                            <div class="quest-card__reward">
-                                                Награда: <strong>${quest.rewardGold}</strong> золота
-                                                · опыт +${quest.rank.experienceReward}
-                                            </div>
-                                            <form method="post"
-                                                  action="${pageContext.request.contextPath}/cabinet/take-quest"
-                                                  class="quest-take-form">
-                                                <input type="hidden" name="questId" value="${quest.id}">
-                                                <button type="submit" class="btn btn-primary">Взять квест</button>
-                                            </form>
-                                        </article>
-                                    </c:forEach>
-                                </div>
-                            </c:otherwise>
-                        </c:choose>
+                        <h2><img src="${pageContext.request.contextPath}/static/img/icon-quest.svg" alt="">Поиск квеста</h2>
+                        <p class="muted">Открытые квесты, подходящие по рангу, выбираются на общей доске квестов.</p>
+                        <a class="btn btn-primary" href="${pageContext.request.contextPath}/quests">Открыть доску квестов</a>
                     </section>
                 </div>
 

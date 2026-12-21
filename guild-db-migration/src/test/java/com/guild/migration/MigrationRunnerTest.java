@@ -48,8 +48,8 @@ class MigrationRunnerTest {
             while (rs.next()) {
                 versions.add(rs.getString("version"));
             }
-            assertEquals(List.of("V1", "V2", "V3", "V4"), versions,
-                    "Должны быть применены ровно V1-V4 без дублей");
+            assertEquals(List.of("V1", "V2", "V3", "V4", "V5"), versions,
+                    "Должны быть применены ровно V1-V5 без дублей");
         }
     }
 }

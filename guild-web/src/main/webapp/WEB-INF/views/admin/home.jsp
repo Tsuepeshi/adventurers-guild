@@ -57,7 +57,7 @@
 
     <div class="admin-grid">
         <section class="panel">
-            <h2>Филиалы</h2>
+            <h2><img src="${pageContext.request.contextPath}/static/img/icon-guild.svg" alt="">Филиалы</h2>
             <c:choose>
                 <c:when test="${empty guilds}">
                     <p class="muted">Филиалов пока нет.</p>
@@ -74,21 +74,23 @@
                 </c:otherwise>
             </c:choose>
 
-            <h3 class="admin-subtitle">Новый филиал</h3>
-            <form method="post" action="${pageContext.request.contextPath}/admin/action" class="admin-form">
-                <input type="hidden" name="action" value="createGuild">
-                <label class="form-field">Город
-                    <input type="text" name="city" required maxlength="100">
-                </label>
-                <label class="form-field">Репутация
-                    <input type="number" name="reputation" value="50" min="0" required>
-                </label>
-                <button type="submit" class="btn btn-primary">Добавить филиал</button>
-            </form>
+            <details class="admin-details">
+                <summary>Добавить филиал</summary>
+                <form method="post" action="${pageContext.request.contextPath}/admin/action" class="admin-form">
+                    <input type="hidden" name="action" value="createGuild">
+                    <label class="form-field">Город
+                        <input type="text" name="city" required maxlength="100">
+                    </label>
+                    <label class="form-field">Начальная репутация
+                        <input type="number" name="reputation" value="50" min="0" required>
+                    </label>
+                    <button type="submit" class="btn btn-primary">Добавить филиал</button>
+                </form>
+            </details>
         </section>
 
         <section class="panel">
-            <h2>Герои</h2>
+            <h2><img src="${pageContext.request.contextPath}/static/img/icon-user.svg" alt="">Герои</h2>
             <c:choose>
                 <c:when test="${empty heroes}">
                     <p class="muted">Героев пока нет.</p>
@@ -109,42 +111,44 @@
                 </c:otherwise>
             </c:choose>
 
-            <h3 class="admin-subtitle">Регистрация героя</h3>
-            <c:choose>
-                <c:when test="${empty guilds}">
-                    <p class="muted">Сначала создайте хотя бы один филиал.</p>
-                </c:when>
-                <c:otherwise>
-                    <form method="post" action="${pageContext.request.contextPath}/admin/action" class="admin-form">
-                        <input type="hidden" name="action" value="registerHero">
-                        <label class="form-field">Имя
-                            <input type="text" name="name" required maxlength="100">
-                        </label>
-                        <label class="form-field">Класс
-                            <select name="heroClass" required>
-                                <c:forEach var="hc" items="${heroClasses}">
-                                    <option value="${hc}">${hc}</option>
-                                </c:forEach>
-                            </select>
-                        </label>
-                        <label class="form-field">Уровень
-                            <input type="number" name="level" value="1" min="1" required>
-                        </label>
-                        <label class="form-field">Филиал
-                            <select name="guildId" required>
-                                <c:forEach var="guild" items="${guilds}">
-                                    <option value="${guild.id}"><c:out value="${guild.city}"/></option>
-                                </c:forEach>
-                            </select>
-                        </label>
-                        <button type="submit" class="btn btn-primary">Зарегистрировать героя</button>
-                    </form>
-                </c:otherwise>
-            </c:choose>
+            <details class="admin-details">
+                <summary>Зарегистрировать героя</summary>
+                <c:choose>
+                    <c:when test="${empty guilds}">
+                        <p class="muted">Сначала создайте хотя бы один филиал.</p>
+                    </c:when>
+                    <c:otherwise>
+                        <form method="post" action="${pageContext.request.contextPath}/admin/action" class="admin-form">
+                            <input type="hidden" name="action" value="registerHero">
+                            <label class="form-field">Имя
+                                <input type="text" name="name" required maxlength="100">
+                            </label>
+                            <label class="form-field">Класс
+                                <select name="heroClass" required>
+                                    <c:forEach var="hc" items="${heroClasses}">
+                                        <option value="${hc}">${hc}</option>
+                                    </c:forEach>
+                                </select>
+                            </label>
+                            <label class="form-field">Уровень
+                                <input type="number" name="level" value="1" min="1" required>
+                            </label>
+                            <label class="form-field">Филиал
+                                <select name="guildId" required>
+                                    <c:forEach var="guild" items="${guilds}">
+                                        <option value="${guild.id}"><c:out value="${guild.city}"/></option>
+                                    </c:forEach>
+                                </select>
+                            </label>
+                            <button type="submit" class="btn btn-primary">Зарегистрировать героя</button>
+                        </form>
+                    </c:otherwise>
+                </c:choose>
+            </details>
         </section>
 
         <section class="panel">
-            <h2>Квесты</h2>
+            <h2><img src="${pageContext.request.contextPath}/static/img/icon-quest.svg" alt="">Квесты</h2>
             <c:choose>
                 <c:when test="${empty quests}">
                     <p class="muted">Квестов пока нет.</p>
@@ -158,9 +162,23 @@
                                     <span class="muted">ранг ${quest.rank} ·
                                         <c:out value="${guildCities[quest.guildId]}"/></span>
                                 </span>
-                                <span>
+                                <span class="contract-actions">
                                     <span class="muted">${quest.rewardGold} зол.</span>
                                     <span class="status status-${fn:toLowerCase(quest.status)}">${quest.status}</span>
+                                    <c:choose>
+                                        <c:when test="${empty questContractCounts[quest.id]}">
+                                            <form method="post"
+                                                  action="${pageContext.request.contextPath}/admin/action"
+                                                  class="inline-form">
+                                                <input type="hidden" name="action" value="deleteQuest">
+                                                <input type="hidden" name="questId" value="${quest.id}">
+                                                <button type="submit" class="btn btn-danger btn-small">Удалить</button>
+                                            </form>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <span class="muted">есть контракты</span>
+                                        </c:otherwise>
+                                    </c:choose>
                                 </span>
                             </li>
                         </c:forEach>
@@ -168,42 +186,44 @@
                 </c:otherwise>
             </c:choose>
 
-            <h3 class="admin-subtitle">Новый квест</h3>
-            <c:choose>
-                <c:when test="${empty guilds}">
-                    <p class="muted">Сначала создайте хотя бы один филиал.</p>
-                </c:when>
-                <c:otherwise>
-                    <form method="post" action="${pageContext.request.contextPath}/admin/action" class="admin-form">
-                        <input type="hidden" name="action" value="createQuest">
-                        <label class="form-field">Название
-                            <input type="text" name="title" required maxlength="200">
-                        </label>
-                        <label class="form-field">Ранг
-                            <select name="rank" required>
-                                <c:forEach var="qr" items="${questRanks}">
-                                    <option value="${qr}">${qr}</option>
-                                </c:forEach>
-                            </select>
-                        </label>
-                        <label class="form-field">Награда, золото
-                            <input type="number" name="rewardGold" value="50" min="1" required>
-                        </label>
-                        <label class="form-field">Филиал
-                            <select name="guildId" required>
-                                <c:forEach var="guild" items="${guilds}">
-                                    <option value="${guild.id}"><c:out value="${guild.city}"/></option>
-                                </c:forEach>
-                            </select>
-                        </label>
-                        <button type="submit" class="btn btn-primary">Создать квест</button>
-                    </form>
-                </c:otherwise>
-            </c:choose>
+            <details class="admin-details">
+                <summary>Создать квест</summary>
+                <c:choose>
+                    <c:when test="${empty guilds}">
+                        <p class="muted">Сначала создайте хотя бы один филиал.</p>
+                    </c:when>
+                    <c:otherwise>
+                        <form method="post" action="${pageContext.request.contextPath}/admin/action" class="admin-form">
+                            <input type="hidden" name="action" value="createQuest">
+                            <label class="form-field">Название
+                                <input type="text" name="title" required maxlength="200">
+                            </label>
+                            <label class="form-field">Ранг
+                                <select name="rank" required>
+                                    <c:forEach var="qr" items="${questRanks}">
+                                        <option value="${qr}">${qr}</option>
+                                    </c:forEach>
+                                </select>
+                            </label>
+                            <label class="form-field">Награда, золото
+                                <input type="number" name="rewardGold" value="50" min="1" required>
+                            </label>
+                            <label class="form-field">Филиал
+                                <select name="guildId" required>
+                                    <c:forEach var="guild" items="${guilds}">
+                                        <option value="${guild.id}"><c:out value="${guild.city}"/></option>
+                                    </c:forEach>
+                                </select>
+                            </label>
+                            <button type="submit" class="btn btn-primary">Создать квест</button>
+                        </form>
+                    </c:otherwise>
+                </c:choose>
+            </details>
         </section>
 
         <section class="panel">
-            <h2>Контракты</h2>
+            <h2><img src="${pageContext.request.contextPath}/static/img/icon-contract.svg" alt="">Контракты</h2>
             <c:choose>
                 <c:when test="${empty contracts}">
                     <p class="muted">Контрактов пока нет.</p>
@@ -240,40 +260,42 @@
                 </c:otherwise>
             </c:choose>
 
-            <h3 class="admin-subtitle">Новый контракт</h3>
-            <c:choose>
-                <c:when test="${empty heroes or empty openQuests}">
-                    <p class="muted">Нужны хотя бы один герой и один открытый квест.</p>
-                </c:when>
-                <c:otherwise>
-                    <form method="post" action="${pageContext.request.contextPath}/admin/action" class="admin-form">
-                        <input type="hidden" name="action" value="assignQuest">
-                        <label class="form-field">Герой
-                            <select name="heroId" required>
-                                <c:forEach var="hero" items="${heroes}">
-                                    <option value="${hero.id}">
-                                        <c:out value="${hero.name}"/> (ранг ${hero.rank}, ${hero.heroClass})
-                                    </option>
-                                </c:forEach>
-                            </select>
-                        </label>
-                        <label class="form-field">Открытый квест
-                            <select name="questId" required>
-                                <c:forEach var="quest" items="${openQuests}">
-                                    <option value="${quest.id}">
-                                        <c:out value="${quest.title}"/> (ранг ${quest.rank}, ${quest.rewardGold} зол.)
-                                    </option>
-                                </c:forEach>
-                            </select>
-                        </label>
-                        <button type="submit" class="btn btn-primary">Заключить контракт</button>
-                    </form>
-                </c:otherwise>
-            </c:choose>
+            <details class="admin-details">
+                <summary>Заключить контракт</summary>
+                <c:choose>
+                    <c:when test="${empty heroes or empty openQuests}">
+                        <p class="muted">Нужны хотя бы один герой и один открытый квест.</p>
+                    </c:when>
+                    <c:otherwise>
+                        <form method="post" action="${pageContext.request.contextPath}/admin/action" class="admin-form">
+                            <input type="hidden" name="action" value="assignQuest">
+                            <label class="form-field">Герой
+                                <select name="heroId" required>
+                                    <c:forEach var="hero" items="${heroes}">
+                                        <option value="${hero.id}">
+                                            <c:out value="${hero.name}"/> (ранг ${hero.rank}, ${hero.heroClass})
+                                        </option>
+                                    </c:forEach>
+                                </select>
+                            </label>
+                            <label class="form-field">Открытый квест
+                                <select name="questId" required>
+                                    <c:forEach var="quest" items="${openQuests}">
+                                        <option value="${quest.id}">
+                                            <c:out value="${quest.title}"/> (ранг ${quest.rank}, ${quest.rewardGold} зол.)
+                                        </option>
+                                    </c:forEach>
+                                </select>
+                            </label>
+                            <button type="submit" class="btn btn-primary">Заключить контракт</button>
+                        </form>
+                    </c:otherwise>
+                </c:choose>
+            </details>
         </section>
 
         <section class="panel">
-            <h2>Повышение рангов</h2>
+            <h2><img src="${pageContext.request.contextPath}/static/img/rank-s.svg" alt="">Повышение рангов</h2>
             <c:choose>
                 <c:when test="${empty promoteCandidates}">
                     <p class="muted">Нет героев, готовых к повышению ранга.</p>
@@ -302,7 +324,7 @@
         </section>
 
         <section class="panel">
-            <h2>Навыки</h2>
+            <h2><img src="${pageContext.request.contextPath}/static/img/icon-skill.svg" alt="">Навыки</h2>
             <c:choose>
                 <c:when test="${empty skills}">
                     <p class="muted">Навыков пока нет.</p>
@@ -319,50 +341,54 @@
                 </c:otherwise>
             </c:choose>
 
-            <h3 class="admin-subtitle">Новый навык</h3>
-            <form method="post" action="${pageContext.request.contextPath}/admin/action" class="admin-form">
-                <input type="hidden" name="action" value="createSkill">
-                <label class="form-field">Название
-                    <input type="text" name="name" required maxlength="100">
-                </label>
-                <label class="form-field">Категория
-                    <input type="text" name="category" required maxlength="60">
-                </label>
-                <button type="submit" class="btn btn-primary">Создать навык</button>
-            </form>
+            <details class="admin-details">
+                <summary>Зарегистрировать навык</summary>
+                <form method="post" action="${pageContext.request.contextPath}/admin/action" class="admin-form">
+                    <input type="hidden" name="action" value="createSkill">
+                    <label class="form-field">Название
+                        <input type="text" name="name" required maxlength="100">
+                    </label>
+                    <label class="form-field">Категория
+                        <input type="text" name="category" required maxlength="60">
+                    </label>
+                    <button type="submit" class="btn btn-primary">Зарегистрировать навык</button>
+                </form>
+            </details>
 
-            <h3 class="admin-subtitle">Обучить героя</h3>
-            <c:choose>
-                <c:when test="${empty heroes or empty skills}">
-                    <p class="muted">Нужны хотя бы один герой и один навык.</p>
-                </c:when>
-                <c:otherwise>
-                    <form method="post" action="${pageContext.request.contextPath}/admin/action" class="admin-form">
-                        <input type="hidden" name="action" value="learnSkill">
-                        <label class="form-field">Герой
-                            <select name="heroId" required>
-                                <c:forEach var="hero" items="${heroes}">
-                                    <option value="${hero.id}"><c:out value="${hero.name}"/></option>
-                                </c:forEach>
-                            </select>
-                        </label>
-                        <label class="form-field">Навык
-                            <select name="skillId" required>
-                                <c:forEach var="skill" items="${skills}">
-                                    <option value="${skill.id}">
-                                        <c:out value="${skill.name}"/> (${skill.category})
-                                    </option>
-                                </c:forEach>
-                            </select>
-                        </label>
-                        <button type="submit" class="btn btn-primary">Обучить навыку</button>
-                    </form>
-                </c:otherwise>
-            </c:choose>
+            <details class="admin-details">
+                <summary>Обучить героя</summary>
+                <c:choose>
+                    <c:when test="${empty heroes or empty skills}">
+                        <p class="muted">Нужны хотя бы один герой и один навык.</p>
+                    </c:when>
+                    <c:otherwise>
+                        <form method="post" action="${pageContext.request.contextPath}/admin/action" class="admin-form">
+                            <input type="hidden" name="action" value="learnSkill">
+                            <label class="form-field">Герой
+                                <select name="heroId" required>
+                                    <c:forEach var="hero" items="${heroes}">
+                                        <option value="${hero.id}"><c:out value="${hero.name}"/></option>
+                                    </c:forEach>
+                                </select>
+                            </label>
+                            <label class="form-field">Навык
+                                <select name="skillId" required>
+                                    <c:forEach var="skill" items="${skills}">
+                                        <option value="${skill.id}">
+                                            <c:out value="${skill.name}"/> (${skill.category})
+                                        </option>
+                                    </c:forEach>
+                                </select>
+                            </label>
+                            <button type="submit" class="btn btn-primary">Обучить навыку</button>
+                        </form>
+                    </c:otherwise>
+                </c:choose>
+            </details>
         </section>
 
         <section class="panel">
-            <h2>Трофеи</h2>
+            <h2><img src="${pageContext.request.contextPath}/static/img/icon-trophy.svg" alt="">Трофеи</h2>
             <c:choose>
                 <c:when test="${empty trophies}">
                     <p class="muted">Трофеев пока нет.</p>
@@ -383,38 +409,40 @@
                 </c:otherwise>
             </c:choose>
 
-            <h3 class="admin-subtitle">Новый трофей</h3>
-            <c:choose>
-                <c:when test="${empty heroes}">
-                    <p class="muted">Сначала зарегистрируйте героя.</p>
-                </c:when>
-                <c:otherwise>
-                    <form method="post" action="${pageContext.request.contextPath}/admin/action" class="admin-form">
-                        <input type="hidden" name="action" value="registerTrophy">
-                        <label class="form-field">Название
-                            <input type="text" name="name" required maxlength="100">
-                        </label>
-                        <label class="form-field">Редкость
-                            <select name="rarity" required>
-                                <c:forEach var="rarity" items="${trophyRarities}">
-                                    <option value="${rarity}">${rarity}</option>
-                                </c:forEach>
-                            </select>
-                        </label>
-                        <label class="form-field">Стоимость, золото
-                            <input type="number" name="value" value="100" min="0" required>
-                        </label>
-                        <label class="form-field">Владелец
-                            <select name="heroId" required>
-                                <c:forEach var="hero" items="${heroes}">
-                                    <option value="${hero.id}"><c:out value="${hero.name}"/></option>
-                                </c:forEach>
-                            </select>
-                        </label>
-                        <button type="submit" class="btn btn-primary">Зарегистрировать трофей</button>
-                    </form>
-                </c:otherwise>
-            </c:choose>
+            <details class="admin-details">
+                <summary>Зарегистрировать трофей</summary>
+                <c:choose>
+                    <c:when test="${empty heroes}">
+                        <p class="muted">Сначала зарегистрируйте героя.</p>
+                    </c:when>
+                    <c:otherwise>
+                        <form method="post" action="${pageContext.request.contextPath}/admin/action" class="admin-form">
+                            <input type="hidden" name="action" value="registerTrophy">
+                            <label class="form-field">Название
+                                <input type="text" name="name" required maxlength="100">
+                            </label>
+                            <label class="form-field">Редкость
+                                <select name="rarity" required>
+                                    <c:forEach var="rarity" items="${trophyRarities}">
+                                        <option value="${rarity}">${rarity}</option>
+                                    </c:forEach>
+                                </select>
+                            </label>
+                            <label class="form-field">Стоимость, золото
+                                <input type="number" name="value" value="100" min="0" required>
+                            </label>
+                            <label class="form-field">Владелец
+                                <select name="heroId" required>
+                                    <c:forEach var="hero" items="${heroes}">
+                                        <option value="${hero.id}"><c:out value="${hero.name}"/></option>
+                                    </c:forEach>
+                                </select>
+                            </label>
+                            <button type="submit" class="btn btn-primary">Зарегистрировать трофей</button>
+                        </form>
+                    </c:otherwise>
+                </c:choose>
+            </details>
         </section>
     </div>
 </div>

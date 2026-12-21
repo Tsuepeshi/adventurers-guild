@@ -3,6 +3,8 @@ package com.guild.web.servlet;
 import com.guild.core.model.Contract;
 import com.guild.core.model.Guild;
 import com.guild.core.model.Hero;
+import com.guild.core.model.HeroClass;
+import com.guild.core.model.HeroRank;
 import com.guild.core.model.Quest;
 import com.guild.core.model.Skill;
 import com.guild.core.model.Trophy;
@@ -87,10 +89,72 @@ public class HeroServlet extends HttpServlet {
 
     private void showList(HttpServletRequest req, HttpServletResponse resp, GuildService service)
             throws ServletException, IOException {
-        Map<Long, String> guildCities = service.getAllGuilds().stream()
+        List<Guild> guilds = service.getAllGuilds();
+        List<Hero> heroes = service.getAllHeroes();
+
+        String selectedQ = req.getParameter("q") == null ? "" : req.getParameter("q").trim();
+        HeroClass selectedClass = parseEnum(HeroClass.class, req.getParameter("heroClass"));
+        HeroRank selectedRank = parseEnum(HeroRank.class, req.getParameter("rank"));
+        Long selectedGuildId = parseLong(req.getParameter("guildId"));
+
+        if (!selectedQ.isEmpty()) {
+            String qLower = selectedQ.toLowerCase();
+            heroes = heroes.stream()
+                    .filter(h -> h.getName() != null && h.getName().toLowerCase().contains(qLower))
+                    .toList();
+        }
+        if (selectedClass != null) {
+            final HeroClass heroClass = selectedClass;
+            heroes = heroes.stream()
+                    .filter(h -> h.getHeroClass() == heroClass)
+                    .toList();
+        }
+        if (selectedRank != null) {
+            final HeroRank rank = selectedRank;
+            heroes = heroes.stream()
+                    .filter(h -> h.getRank() == rank)
+                    .toList();
+        }
+        if (selectedGuildId != null) {
+            heroes = heroes.stream()
+                    .filter(h -> selectedGuildId.equals(h.getGuildId()))
+                    .toList();
+        }
+
+        Map<Long, String> guildCities = guilds.stream()
                 .collect(Collectors.toMap(Guild::getId, Guild::getCity));
-        req.setAttribute("heroes", service.getAllHeroes());
+
+        req.setAttribute("heroes", heroes);
+        req.setAttribute("guilds", guilds);
         req.setAttribute("guildCities", guildCities);
+        req.setAttribute("heroClasses", HeroClass.values());
+        req.setAttribute("heroRanks", HeroRank.values());
+        req.setAttribute("selectedQ", selectedQ);
+        req.setAttribute("selectedClass", selectedClass == null ? "" : selectedClass.name());
+        req.setAttribute("selectedRank", selectedRank == null ? "" : selectedRank.name());
+        req.setAttribute("selectedGuildId", selectedGuildId);
         req.getRequestDispatcher("/WEB-INF/views/heroes.jsp").forward(req, resp);
+    }
+
+    private <E extends Enum<E>> E parseEnum(Class<E> enumType, String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        try {
+            return Enum.valueOf(enumType, value.trim().toUpperCase());
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    private Long parseLong(String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        try {
+            return Long.valueOf(value.trim());
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 }

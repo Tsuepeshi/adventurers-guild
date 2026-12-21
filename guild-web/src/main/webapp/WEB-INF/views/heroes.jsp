@@ -19,12 +19,48 @@
             <h2 class="page-title">Реестр авантюристов</h2>
             <p class="subtitle">Герои, состоящие в филиалах гильдии</p>
         </div>
-        <span class="muted">Всего героев: ${heroes.size()}</span>
+        <span class="muted">Найдено героев: ${heroes.size()}</span>
     </div>
+
+    <form method="get" action="${pageContext.request.contextPath}/heroes" class="filter-form">
+        <label class="form-field">Имя
+            <input type="text" name="q" value="<c:out value='${selectedQ}'/>" placeholder="Поиск по имени">
+        </label>
+        <label class="form-field">Класс
+            <select name="heroClass">
+                <option value="">Все классы</option>
+                <c:forEach var="hc" items="${heroClasses}">
+                    <option value="${hc}" ${selectedClass == hc ? 'selected' : ''}>${hc}</option>
+                </c:forEach>
+            </select>
+        </label>
+        <label class="form-field">Ранг
+            <select name="rank">
+                <option value="">Все ранги</option>
+                <c:forEach var="hr" items="${heroRanks}">
+                    <option value="${hr}" ${selectedRank == hr ? 'selected' : ''}>${hr}</option>
+                </c:forEach>
+            </select>
+        </label>
+        <label class="form-field">Филиал
+            <select name="guildId">
+                <option value="">Все филиалы</option>
+                <c:forEach var="guild" items="${guilds}">
+                    <option value="${guild.id}" ${selectedGuildId == guild.id ? 'selected' : ''}>
+                        <c:out value="${guild.city}"/>
+                    </option>
+                </c:forEach>
+            </select>
+        </label>
+        <div class="filter-form__actions">
+            <button type="submit" class="btn btn-primary">Применить</button>
+            <a class="btn btn-ghost" href="${pageContext.request.contextPath}/heroes">Сбросить</a>
+        </div>
+    </form>
 
     <c:choose>
         <c:when test="${empty heroes}">
-            <div class="empty-state">В гильдии пока нет героев.</div>
+            <div class="empty-state">Герои по заданным условиям не найдены.</div>
         </c:when>
         <c:otherwise>
             <div class="hero-grid">

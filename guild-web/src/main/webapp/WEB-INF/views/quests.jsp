@@ -31,6 +31,13 @@
         </div>
     </div>
 
+    <c:if test="${not empty flashSuccess}">
+        <div class="alert-success"><c:out value="${flashSuccess}"/></div>
+    </c:if>
+    <c:if test="${not empty flashError}">
+        <div class="alert-error"><c:out value="${flashError}"/></div>
+    </c:if>
+
     <c:choose>
         <c:when test="${empty quests}">
             <div class="empty-state">Квестов с таким статусом пока нет.</div>
@@ -64,6 +71,37 @@
                                 </c:otherwise>
                             </c:choose>
                             <span class="muted">опыт +${quest.rank.experienceReward}</span>
+                        </div>
+                        <div class="quest-card__action">
+                            <c:choose>
+                                <c:when test="${quest.status == 'OPEN'}">
+                                    <c:choose>
+                                        <c:when test="${not empty activeHero and takeableQuests[quest.id]}">
+                                            <form method="post"
+                                                  action="${pageContext.request.contextPath}/quests/take-quest"
+                                                  class="quest-take-form">
+                                                <input type="hidden" name="questId" value="${quest.id}">
+                                                <button type="submit" class="btn btn-primary btn-small">Взять квест</button>
+                                            </form>
+                                        </c:when>
+                                        <c:when test="${not empty activeHero}">
+                                            <span class="muted">Недостаточный ранг героя</span>
+                                        </c:when>
+                                        <c:when test="${not empty sessionScope.currentUser and sessionScope.currentUser.role == 'WORKER'}">
+                                            <span class="muted">Квесты берут искатели</span>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <a class="link" href="${pageContext.request.contextPath}/login">Войти искателем, чтобы взять</a>
+                                        </c:otherwise>
+                                    </c:choose>
+                                </c:when>
+                                <c:when test="${quest.status == 'IN_PROGRESS'}">
+                                    <span class="muted">Квест уже в работе</span>
+                                </c:when>
+                                <c:otherwise>
+                                    <span class="muted">Квест завершён</span>
+                                </c:otherwise>
+                            </c:choose>
                         </div>
                     </article>
                 </c:forEach>

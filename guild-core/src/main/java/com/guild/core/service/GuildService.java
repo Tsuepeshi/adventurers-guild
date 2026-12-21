@@ -63,6 +63,17 @@ public class GuildService {
         return questRepository.save(quest);
     }
 
+    public void deleteQuest(Long questId) {
+        questRepository.findById(questId)
+                .orElseThrow(() -> new IllegalArgumentException("Квест с ID " + questId + " не найден."));
+        boolean hasContracts = contractRepository.findAll().stream()
+                .anyMatch(c -> questId.equals(c.getQuestId()));
+        if (hasContracts) {
+            throw new IllegalStateException("Нельзя удалить квест: по нему уже есть контракты.");
+        }
+        questRepository.deleteById(questId);
+    }
+
     public Skill createSkill(String name, String category) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Название навыка не может быть пустым.");
