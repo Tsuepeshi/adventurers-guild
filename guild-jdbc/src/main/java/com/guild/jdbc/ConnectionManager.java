@@ -9,6 +9,14 @@ import java.util.Properties;
 
 public class ConnectionManager {
 
+    static {
+        try {
+            Class.forName("org.postgresql.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new ExceptionInInitializerError(e);
+        }
+    }
+
     private final String url;
     private final String user;
     private final String password;

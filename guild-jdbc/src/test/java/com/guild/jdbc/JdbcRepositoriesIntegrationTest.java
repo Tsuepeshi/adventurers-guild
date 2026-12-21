@@ -26,8 +26,13 @@ class JdbcRepositoriesIntegrationTest {
     @BeforeAll
     static void init() {
         connectionManager = new ConnectionManager();
+        Assumptions.assumeTrue(connectionManager.getUrl().contains("guild_test"),
+                "Интеграционный тест требует отдельную тестовую схему guild_test");
         try (Connection conn = connectionManager.getConnection()) {
             Assumptions.assumeTrue(conn.isValid(2));
+            try (Statement stmt = conn.createStatement()) {
+                stmt.execute("CREATE SCHEMA IF NOT EXISTS guild_test");
+            }
         } catch (SQLException e) {
             Assumptions.abort("PostgreSQL недоступен: " + e.getMessage());
         }

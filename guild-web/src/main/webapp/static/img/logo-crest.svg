@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Гильдия искателей приключений">
+  <defs>
+    <linearGradient id="shieldFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#213b5f"/>
+      <stop offset="1" stop-color="#0d1728"/>
+    </linearGradient>
+    <linearGradient id="goldFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.5" stop-color="#e8b84b"/>
+      <stop offset="1" stop-color="#9a6b1f"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 6 L114 20 V62 C114 93 91 114 64 124 C37 114 14 93 14 62 V20 Z" fill="#0b1220"/>
+  <path d="M64 11 L109 24 V61 C109 89 88 108 64 117 C40 108 19 89 19 61 V24 Z" fill="url(#shieldFill)" stroke="url(#goldFill)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M64 21 L101 31 V60 C101 84 83 100 64 108 C45 100 27 84 27 60 V31 Z" fill="#122033" stroke="#9b7c32" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M64 27 L70 37 V78 H58 V37 Z" fill="#e6edf5" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M62 30 L64 27 V76 H62 Z" fill="#ffffff" opacity="0.7"/>
+  <rect x="44" y="77" width="40" height="7" rx="2" fill="url(#goldFill)" stroke="#0b1220" stroke-width="1.5"/>
+  <rect x="60" y="84" width="8" height="20" rx="2" fill="#7a3f24" stroke="#0b1220" stroke-width="1.5"/>
+  <circle cx="64" cy="106" r="5" fill="url(#goldFill)" stroke="#0b1220" stroke-width="1.5"/>
+  <rect x="61" y="77" width="6" height="7" fill="#67e8f9"/>
+  <path d="M30 31 l3 6 6 1 -4 5 1 6 -6 -3 -6 3 1 -6 -4 -5 6 -1z" fill="#fde68a"/>
+  <path d="M98 31 l3 6 6 1 -4 5 1 6 -6 -3 -6 3 1 -6 -4 -5 6 -1z" fill="#fde68a"/>
+  <path d="M40 100 L44 104 L40 108 L36 104 Z" fill="#e8b84b"/>
+  <path d="M64 104 L68 108 L64 112 L60 108 Z" fill="#e8b84b"/>
+  <path d="M88 100 L92 104 L88 108 L84 104 Z" fill="#e8b84b"/>
+</svg>
